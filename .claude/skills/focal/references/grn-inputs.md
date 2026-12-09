@@ -45,6 +45,18 @@ copied from `names_rna.txt`, then `preproc selects_atac`). Per window, in order:
 The prior changes window to window. The per-window `binding.tsv.gz` tables are what
 `SmoothedCurvesChromatin` reads for TF binding-score / OCR-count curves (and `BindingPhases`).
 
+### From fragments instead of BAMs
+
+When only Cell Ranger `atac_fragments.tsv.gz` is available (or BAM handling is too heavy), use
+`multiome_dynamic_regulation/fragment_base_grn/` (see its README): `call_window_peaks.py` replaces
+the window BAM + `macs2` step (MACS on Tn5 cut sites of the window's cells, with a genome-build
+check), `print_footprints.py` replaces `wellington` with PRINT footprints from scPrinter (p-value
+selected radius, default widths 10-20 bp, no seq2PRINT training), and `state_base_grn.py` runs
+`homer -> binding -> tssdist -> linking -> binlinking` unchanged. The binding score keeps the
+dictys form, log(footprint score) + log(motif score). BAMs are still needed for native Wellington
+and for velocyto (GEX BAMs). The same scripts give **state-specific dictys GRNs** when the
+`Subset<k>` folders are clusters (`prep_states.py`) instead of pseudotime windows.
+
 ## Unmatched, ATAC cells available (separate scRNA and scATAC of the same system)
 
 dictys `config.mk`: `JOINT=0`. Provide ATAC cells on the same trajectory: `traj_cell_atac.h5`

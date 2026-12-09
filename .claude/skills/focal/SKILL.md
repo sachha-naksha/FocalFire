@@ -92,6 +92,8 @@ The data type decides how the upstream GRNs are built; everything Focal does dow
   footprints -> homer motifs -> `binding`/`tssdist`/`linking`/`binlinking`, so the TF -> target
   prior changes along pseudotime. Per-window footprints also give **chromatin binding curves**
   (`SmoothedCurvesChromatin`, `BindingPhases`).
+  Fragments can stand in for BAMs here (MACS on cut sites + PRINT footprints):
+  `multiome_dynamic_regulation/fragment_base_grn/`, described in `references/grn-inputs.md`.
 - **Unmatched, ATAC cells available** (scRNA and scATAC from different cells of the same
   system): dictys `JOINT=0`. ATAC cells are placed on the same trajectory (`traj_cell_atac.h5`,
   `coord_atac.tsv.gz`) and `dictys.dynamic.subsets_atac` assigns them to each RNA window; the
